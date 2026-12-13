@@ -1,0 +1,19 @@
+/* Base: variables de color, tipografía, botones y campos */
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#0d2a5c;--mut:#587099;--line:#d3e0f7;--acc:#1b5fd9;--on:#fff;--soft:#eaf2ff;--bad:#c62828;--ok:#1b7a43;--sh:0 12px 40px rgba(13,42,92,.22)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,sans-serif}
+h1{font:italic 600 clamp(28px,5vw,40px)/1.1 Newsreader,Georgia,serif;margin:0;color:#fff}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px}
+button:hover{border-color:var(--acc);background:var(--soft)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.on,button.pri{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
+button.pri:hover{background:#1450b8}
+button.dng{color:var(--bad);border-color:var(--bad)}
+button.dngf{background:var(--bad);color:#fff;border-color:var(--bad);font-weight:600}
+button.ghost{background:transparent}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+input,select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
+button:disabled{opacity:.45;cursor:not-allowed}

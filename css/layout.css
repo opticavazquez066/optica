@@ -1,0 +1,33 @@
+/* Estructura de la página: encabezado, filtros, tabla y formulario */
+.top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding:20px clamp(16px,4vw,48px);background:var(--acc);color:#fff}
+nav{display:flex;gap:6px}
+nav button{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+nav button:hover{background:rgba(255,255,255,.16);border-color:#fff}
+nav button.on{background:#fff;color:var(--acc);border-color:#fff}
+main{padding:20px clamp(16px,4vw,48px) 48px;max-width:1100px;margin:0 auto}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+.az{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 6px}
+.az button{padding:4px 0;min-width:32px;font-size:13px;border-radius:8px}
+#cnt{color:var(--mut);font-size:13px;margin:8px 0}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--acc);background:var(--soft);padding:12px 14px;border-bottom:1px solid var(--line)}
+td{padding:10px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td.act{display:flex;gap:6px;justify-content:flex-end;white-space:nowrap}
+td.act button{padding:5px 10px;font-size:13px}
+.empty{padding:36px 16px;text-align:center;color:var(--mut)}
+#vF{background:var(--card);border:2px solid var(--acc);border-radius:26px;padding:clamp(16px,3vw,32px)}
+#vF h2{font:italic 600 28px Newsreader,Georgia,serif;margin:0 0 8px;color:var(--acc)}
+fieldset{border:0;border-top:1px solid var(--line);margin:18px 0 0;padding:6px 0 0;min-width:0}
+legend{font-weight:600;padding:0 10px 0 0;color:var(--acc)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:8px}
+.g .w{grid-column:1/-1}
+.ck{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:14px}
+.ck input{width:18px;height:18px;accent-color:var(--acc)}
+.bar{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+#mode{font-size:12px;color:var(--mut);margin-top:14px}
+.dl{display:flex;flex-wrap:wrap;gap:8px 24px;margin:4px 0 12px}
+.dl div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dl span{font-size:13px;color:var(--mut)}
+.dl button{padding:5px 14px;font-size:13px}
