@@ -1,7 +1,7 @@
 /* Formulario de historia clínica: crear y editar registros */
 function fld([k, l, t, w], v) {
   if (t == "chk") return '<label class="ck"><input type="checkbox" name="' + k + '"' + (v ? " checked" : "") + '>' + l + '</label>';
-  return '<label' + (w ? ' class="w"' : "") + '>' + l + '<input name="' + k + '" type="' + (t == "money" ? "number" : (t || "text")) + '" value="' + esc(v) + '"' + (t == "number" ? ' min="0" max="120"' : t == "money" ? ' min="0" step="0.01" inputmode="decimal"' : "") + '></label>';
+  return '<label' + (w ? ' class="w"' : "") + '>' + l + '<input name="' + k + '" type="' + (t || "text").replace("money", "text") + '" value="' + esc(t == "money" ? whole(v) : v) + '"' + (t == "number" ? ' min="0" max="120"' : t == "money" ? ' inputmode="numeric" autocomplete="off" data-money' : "") + '></label>';
 }
 /* Quita " O.I." u " O.D." de la etiqueta cuando el campo ya está dentro de su columna */
 const short = l => l.replace(/\s*O\.[DI]\.$/, "");
@@ -19,6 +19,10 @@ function openForm(r) {
   $("flds").innerHTML = S.map(([h, fs]) => sectionHTML(h, fs, r)).join("");
   show("N"); scrollTo(0, 0);
 }
+/* Los campos de precio solo aceptan pesos enteros */
+$("flds").addEventListener("input", e => {
+  if (e.target.dataset.money !== undefined) e.target.value = e.target.value.replace(/\..*$/, "").replace(/\D/g, "");
+});
 function collect() {
   const o = {}; S.forEach(([, fs]) => fs.forEach(([k, , t]) => { const e = $("frm").elements[k]; o[k] = t == "chk" ? e.checked : e.value.trim() })); return o;
 }

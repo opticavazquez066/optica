@@ -9,6 +9,7 @@ function weekRange(s) {
     const d = new Date(s + "T00:00:00"), a = new Date(d); a.setDate(d.getDate() - ((d.getDay() + 6) % 7));
     const b = new Date(a); b.setDate(a.getDate() + 6); return [ymd(a), ymd(b)];
 }
-/* Formato de precio (pesos mexicanos) y valor a mostrar de un campo */
-const money = v => v === "" || v == null ? "" : Number(v).toLocaleString("es-MX", { style: "currency", currency: "MXN" });
+/* Formato de precio (pesos mexicanos, sin decimales) y valor a mostrar de un campo */
+const whole = v => v === "" || v == null || isNaN(v) ? "" : String(Math.round(Number(v)));
+const money = v => whole(v) === "" ? "" : Number(whole(v)).toLocaleString("es-MX", { style: "currency", currency: "MXN", minimumFractionDigits: 0, maximumFractionDigits: 0 });
 const fval = (x, v) => x[2] == "money" ? money(v) : v;

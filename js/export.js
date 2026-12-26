@@ -6,7 +6,7 @@ const dls = {
     }
 };
 const allF = S.flatMap(s => s[1]);
-const cell = (r, x) => x[2] == "chk" ? (r[x[0]] ? "Sí" : "") : x[2] == "date" ? fmt(r[x[0]]) : x[2] == "money" ? (r[x[0]] === "" || r[x[0]] == null ? "" : Number(r[x[0]])) : (r[x[0]] ?? "");
+const cell = (r, x) => x[2] == "chk" ? (r[x[0]] ? "Sí" : "") : x[2] == "date" ? fmt(r[x[0]]) : x[2] == "money" ? (r[x[0]] === "" || r[x[0]] == null ? "" : Math.round(Number(r[x[0]]))) : (r[x[0]] ?? "");
 async function out(name, data) {
     try { await dls.save({ filename: name, data }); note("Archivo listo: " + name, "ok") }
     catch (e) { if (e && e.code == "declined") return; note(e && e.code == "host_unavailable" ? "Este dispositivo no permite guardar archivos. Abre la página en un navegador" : "No se pudo descargar el archivo", "bad") }
