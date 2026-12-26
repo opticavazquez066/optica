@@ -1,20 +1,121 @@
 /* Adaptación a celular y tablet */
-@media(max-width:640px){
- .dl>div{width:100%}.dl button{flex:1}
- .top{padding-bottom:16px}
- .cp{position:fixed;left:50%!important;top:50%;transform:translate(-50%,-50%);width:min(340px,calc(100vw - 32px))}
- .cg button{padding:9px 0}
- nav{width:100%}nav button{flex:1}
- table,tbody,tr,td{display:block;width:100%}
- thead{display:none}
- .tw{background:none;border:0;overflow:visible;border-radius:0}
- tr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px;margin-bottom:10px}
- td{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border:0;text-align:right}
- td[data-l]::before{content:attr(data-l);color:var(--mut);font-size:13px;text-align:left}
- td.act{margin-top:6px;padding-top:10px;border-top:1px solid var(--line);justify-content:stretch}
- td.act button{flex:1;padding:8px 6px}
- td.empty{display:block;text-align:center}
- #vF{border-radius:18px}
- .bar button,.bt button{flex:1}
+@media(max-width:640px) {
+    .dl>div {
+        width: 100%
+    }
+
+    .dl button {
+        flex: 1
+    }
+
+    .top {
+        padding-bottom: 16px
+    }
+
+    .eyes {
+        gap: 8px
+    }
+
+    .eye {
+        padding: 8px
+    }
+
+    .cp {
+        position: fixed;
+        left: 50% !important;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: min(340px, calc(100vw - 32px))
+    }
+
+    .cg button {
+        padding: 9px 0
+    }
+
+    nav {
+        width: 100%
+    }
+
+    nav button {
+        flex: 1
+    }
+
+    table,
+    tbody,
+    tr,
+    td {
+        display: block;
+        width: 100%
+    }
+
+    thead {
+        display: none
+    }
+
+    .tw {
+        background: none;
+        border: 0;
+        overflow: visible;
+        border-radius: 0
+    }
+
+    tr {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 6px 14px;
+        margin-bottom: 10px
+    }
+
+    td {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 6px 0;
+        border: 0;
+        text-align: right
+    }
+
+    td[data-l]::before {
+        content: attr(data-l);
+        color: var(--mut);
+        font-size: 13px;
+        text-align: left
+    }
+
+    td.act {
+        margin-top: 6px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+        justify-content: stretch
+    }
+
+    td.act button {
+        flex: 1;
+        padding: 8px 6px
+    }
+
+    td.empty {
+        display: block;
+        text-align: center
+    }
+
+    #vF {
+        border-radius: 18px
+    }
+
+    .bar button,
+    .bt button {
+        flex: 1
+    }
 }
-@media(max-width:420px){.filters{grid-template-columns:1fr 1fr}.filters button{grid-column:1/-1}}
+
+@media(max-width:420px) {
+    .filters {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .filters button {
+        grid-column: 1/-1
+    }
+}

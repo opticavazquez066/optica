@@ -1,58 +1,84 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="utf-8">
-<title>Óptica Vázquez, historias clínicas</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;1,600&family=Instrument+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/layout.css">
-<link rel="stylesheet" href="css/components.css">
-<link rel="stylesheet" href="css/responsive.css">
+    <meta charset="utf-8">
+    <title>Óptica Vázquez, historias clínicas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;1,600&family=Instrument+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
+
 <body>
-<header class="top">
- <h1>Historia clínica</h1>
- <nav><button id="tH" class="on">Historial</button><button id="tN">Nuevo registro</button></nav>
-</header>
-<main>
-<section id="vH">
- <div class="filters">
-  <label>Nombre<input id="fn" type="search" autocomplete="off"></label>
-  <label>Teléfono<input id="ft" type="search" inputmode="tel" autocomplete="off"></label>
-  <label>Año<select id="fa"></select></label>
-  <label>Mes<select id="fmo"></select></label>
-  <div class="cal-wrap"><span>Calendario</span><button type="button" id="cb" class="calbtn" aria-haspopup="dialog" aria-expanded="false">Todas las fechas</button><div id="cp" class="cp" role="dialog" aria-label="Calendario" hidden></div></div>
-  <button id="fx" class="ghost">Limpiar filtros</button>
- </div>
- <div id="az" class="az" aria-label="Filtrar por letra"></div>
- <p id="cnt"></p>
- <div class="dl"><div><span id="dlf">Mostrados por el filtro</span><button data-x="xf">Excel</button><button data-x="pf">PDF</button></div><div><span id="dla">Historial completo</span><button data-x="xa">Excel</button><button data-x="pa">PDF</button></div></div>
- <div class="tw"><table><thead><tr><th>Nombre</th><th>Teléfono</th><th>Edad</th><th>Fecha</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
- <p id="mode"></p>
-</section>
-<section id="vF" hidden>
- <h2 id="ttl">Nuevo registro</h2>
- <form id="frm" novalidate>
-  <div id="flds"></div>
-  <div class="bar"><button class="pri" type="submit">Guardar registro</button><button class="ghost" type="button" id="cn">Cancelar</button></div>
- </form>
-</section>
-</main>
-<div id="ov" hidden></div>
-<div id="toast" aria-live="polite"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-<script src="js/config.js"></script>
-<script src="js/utils.js"></script>
-<script src="js/state.js"></script>
-<script src="js/storage.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/form.js"></script>
-<script src="js/history.js"></script>
-<script src="js/calendar.js"></script>
-<script src="js/export.js"></script>
-<script src="js/app.js"></script>
+    <header class="top">
+        <h1>Historia clínica</h1>
+        <nav><button id="tH" class="on">Historial</button><button id="tN">Nuevo registro</button></nav>
+    </header>
+    <main>
+        <section id="vH">
+            <div class="filters">
+                <label>Nombre<input id="fn" type="search" autocomplete="off"></label>
+                <label>Teléfono<input id="ft" type="search" inputmode="tel" autocomplete="off"></label>
+                <label>Año<select id="fa"></select></label>
+                <label>Mes<select id="fmo"></select></label>
+                <div class="cal-wrap"><span>Calendario</span><button type="button" id="cb" class="calbtn"
+                        aria-haspopup="dialog" aria-expanded="false">Todas las fechas</button>
+                    <div id="cp" class="cp" role="dialog" aria-label="Calendario" hidden></div>
+                </div>
+                <button id="fx" class="ghost">Limpiar filtros</button>
+            </div>
+            <div id="az" class="az" aria-label="Filtrar por letra"></div>
+            <p id="cnt"></p>
+            <div class="dl">
+                <div><span id="dlf">Mostrados por el filtro</span><button data-x="xf">Excel</button><button
+                        data-x="pf">PDF</button></div>
+                <div><span id="dla">Historial completo</span><button data-x="xa">Excel</button><button
+                        data-x="pa">PDF</button></div>
+            </div>
+            <div class="tw">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Teléfono</th>
+                            <th>Edad</th>
+                            <th>Fecha</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tb"></tbody>
+                </table>
+            </div>
+            <p id="mode"></p>
+        </section>
+        <section id="vF" hidden>
+            <h2 id="ttl">Nuevo registro</h2>
+            <form id="frm" novalidate>
+                <div id="flds"></div>
+                <div class="bar"><button class="pri" type="submit">Guardar registro</button><button class="ghost"
+                        type="button" id="cn">Cancelar</button></div>
+            </form>
+        </section>
+    </main>
+    <div id="ov" hidden></div>
+    <div id="toast" aria-live="polite"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/form.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/export.js"></script>
+    <script src="js/app.js"></script>
 </body>
+
 </html>
