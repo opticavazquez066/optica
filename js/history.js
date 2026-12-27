@@ -24,12 +24,7 @@ function renderList() {
   $("tb").innerHTML = !loaded ? "" : L.length ? L.map(r => '<tr><td data-l="Nombre"><b>' + esc(r.nombre) + '</b></td><td data-l="Teléfono">' + esc(r.telefono) + '</td><td data-l="Edad">' + esc(r.edad) + '</td><td data-l="Fecha">' + fmt(r.fecha) + '</td><td class="act"><button data-a="v" data-id="' + esc(r.id) + '">Ver</button><button data-a="e" data-id="' + esc(r.id) + '">Editar</button><button class="dng" data-a="d" data-id="' + esc(r.id) + '">Eliminar</button></td></tr>').join("") : '<tr><td colspan="5" class="empty">' + (recs.length ? "Ningún registro coincide con los filtros." : "Aún no hay registros. Crea el primero en “Nuevo registro”.") + "</td></tr>";
 }
 function view(r) {
-  let h = "";
-  S.forEach(([s, fs]) => {
-    const tx = fs.filter(x => x[2] != "chk" && r[x[0]]).map(x => "<dt>" + x[1] + "</dt><dd>" + esc(fval(x, r[x[0]])) + "</dd>").join("");
-    const ck = fs.filter(x => x[2] == "chk" && r[x[0]]).map(x => x[1]).join(", ");
-    if (tx || ck) h += "<h3>" + s + "</h3><dl>" + tx + (ck ? "<dt>Marcado</dt><dd>" + esc(ck) + "</dd>" : "") + "</dl>";
-  });
+  const h = detalle(r).map(sec => "<h3>" + esc(sec.s) + "</h3><dl>" + sec.rows.map(([l, v]) => "<dt>" + esc(l) + "</dt><dd>" + esc(v) + "</dd>").join("") + "</dl>").join("");
   ask(r.nombre, h, [["Cerrar", "ghost"], ["Editar", "pri", () => openForm(r)]]);
 }
 $("tb").onclick = e => {
